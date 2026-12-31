@@ -61,3 +61,4 @@ nav .nav-sep{width:1px;height:14px;background:var(--line);flex:none}
 .stage>video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .stage:has(>video){height:auto;margin-top:34px}
 nav .w>a.back{display:inline-block!important;width:auto!important;order:0!important;flex:none;padding:6px 10px 6px 0!important;margin:0;white-space:nowrap;font-size:14px!important}
+#community .six>div{display:flex;flex-direction:column}#community .six .act{margin-top:auto!important;padding-top:14px;justify-content:flex-start}
