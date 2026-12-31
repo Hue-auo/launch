@@ -64,3 +64,5 @@ nav .w>a.back{display:inline-block!important;width:auto!important;order:0!import
 #community .six>div{display:flex;flex-direction:column}#community .six .act{margin-top:auto!important;padding-top:14px;justify-content:flex-start}
 nav .w>a.back[hidden]{display:none!important}
 .six.feats{text-align:left;row-gap:34px}
+nav .share{position:relative;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:none;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer;padding:0}nav .share:hover{background:rgba(128,128,128,.14)}nav .share span{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);white-space:nowrap;padding:6px 11px;border-radius:9px;background:#2a333d;color:#fff;font-size:12.5px;z-index:5}nav .share span[hidden]{display:none}@media(max-width:420px){nav .share{width:28px}}
+nav .share{font:inherit}@media(max-width:480px){nav .pill[href="#contact"]{display:none}}
