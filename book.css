@@ -1,0 +1,117 @@
+/* AlphaBook & Infinite Response Studio styles — extends site.css & web.css */
+:root{
+  --paper:#fdfbf7;--paper-line:#e6e1d8;--paper-ink:#242426;--cover:#2b3b4c;--cover-edge:#1f2c3a;
+  --book-stage:#eceef1;--book-shadow:0 28px 64px -20px #1b242e4d;
+  --arc-bg:#ffffffeb;--arc-ring:#d8dce2;--arc-active:#33475a;--arc-ink:#1d1d1f;
+  --shot-bg:#f2f3f6;--shot-border:#b8bec7;
+}
+
+/* Dark mode across book, studio, and shared site elements */
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#23221f;--paper-line:#37352f;--paper-ink:#eceae4;--cover:#22303e;--cover-edge:#16202a;
+    --book-stage:#16171a;--book-shadow:0 28px 64px -18px #000000b8;
+    --arc-bg:#24262aeb;--arc-ring:#3c4048;--arc-active:#5c80a6;--arc-ink:#f5f5f7;
+    --shot-bg:#1a1c20;--shot-border:#464b54;
+  }
+}
+
+/* Interactive Flipbook Stage */
+.book-stage{
+  max-width:1040px;margin:48px auto 0;background:var(--book-stage);border-radius:22px;
+  padding:28px 24px 22px;box-shadow:0 0 0 1px #00000012,var(--book-shadow);text-align:center;
+}
+.book-canvas-wrap{
+  position:relative;width:100%;max-width:920px;margin:0 auto;aspect-ratio:16/10;
+  touch-action:pan-y;user-select:none;-webkit-user-select:none;
+}
+.book-canvas-wrap canvas{
+  display:block;width:100%;height:100%;border-radius:12px;cursor:grab;
+}
+.book-canvas-wrap canvas:active{cursor:grabbing}
+.book-bar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;
+  margin-top:16px;font-size:14px;color:var(--soft);
+}
+.book-bar button{
+  font:inherit;font-weight:500;color:var(--ink);background:#fff;border:1px solid var(--line);
+  border-radius:99px;padding:7px 16px;cursor:pointer;transition:background .15s,border-color .15s;
+}
+.book-bar button:hover:not(:disabled){background:#f0f2f5;border-color:#a8b0ba}
+.book-bar button:disabled{opacity:.42;cursor:not-allowed}
+.book-bar .book-status{
+  min-width:110px;font-variant-numeric:tabular-nums;font-weight:500;color:var(--ink);
+}
+.book-hint{
+  font-size:13px;color:var(--soft);margin-top:10px;
+}
+
+/* Interactive Arc Shortcut Menu + Live Writing Pad */
+/* Arc menu anchored on left or right side of the pad */
+
+
+/* Explicit Screenshot Placeholder Frames (no fake screenshots) */
+
+/* Studio page cards & work grid */
+.works{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+.work-card{
+  background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;
+  display:flex;flex-direction:column;gap:10px;
+}
+.work-card .tag{
+  display:inline-block;width:fit-content;font-size:12px;font-weight:600;color:var(--link);
+  background:var(--grey);border-radius:99px;padding:3px 10px;
+}
+.work-card h3{font-size:24px;letter-spacing:-.015em}
+.work-card p{color:var(--soft);font-size:15.5px;flex:1}
+.work-card .act{justify-content:flex-start;margin-top:12px;font-size:15.5px;gap:18px}
+.work-card.dev{border-style:dashed;background:transparent}
+
+.studio-note{
+  margin-top:28px;padding:18px 22px;border-radius:14px;background:var(--grey);
+  border:1px solid var(--line);font-size:15px;color:var(--soft);
+}
+.studio-note b{color:var(--ink)}
+
+/* Notice pill for Samsung Notes disclaimer / AI off callout */
+.callout-line{
+  margin-top:18px;font-size:14px;color:var(--soft);border-left:3px solid var(--line);padding-left:14px;
+}
+
+/* Cross-product promo on index.html */
+.sibling-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:48px}
+.sibling-card{
+  background:#fff;border:1px solid var(--line);border-radius:22px;padding:32px;text-align:left;
+}
+.sibling-card h3{font-size:24px}
+.sibling-card p{color:var(--soft);margin-top:8px;font-size:16px}
+.sibling-card .act{justify-content:flex-start;margin-top:18px;font-size:16px}
+
+/* Card contrast on white sections & placeholder code */
+.s:not(.grey) .bento div{background:var(--grey)}
+
+/* Dark mode overrides for book.css components */
+@media (prefers-color-scheme: dark){
+  .work-card,.sibling-card{background:#1c1d21;border-color:var(--line)}
+  .work-card.dev{background:transparent}
+  .work-card .tag{background:#282b31;color:#93b6db}
+  .s:not(.grey) .bento div{background:#1c1d21;border:1px solid var(--line)}
+  :focus-visible{outline-color:#93b6db}
+}
+
+/* Responsive: Tablet (820px) & Mobile (360px) */
+@media (max-width:900px){
+  .works,.sibling-grid{grid-template-columns:1fr}
+  .book-stage{padding:18px 14px 16px;margin-top:32px}
+  .book-canvas-wrap{aspect-ratio:4/3}
+}
+@media (max-width:520px){
+  .book-canvas-wrap{aspect-ratio:4/5}
+  .book-bar button{padding:6px 12px;font-size:13px}
+}
+@media (prefers-reduced-motion: reduce){
+}
+
+.shot{margin:32px auto 0;max-width:980px}.shot.open,.shot.ring{max-width:560px}.shot img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+@media(max-width:520px){h1{font-size:clamp(30px,9vw,40px);text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}}
+figure.shot{margin-top:44px}
